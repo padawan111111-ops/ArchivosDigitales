@@ -1,0 +1,200 @@
+/* =====================================================================
+   ESTILOS PROPIOS · Archivos Digitales
+   La base es Bootstrap 5. Aquí solo personalizo colores y detalles.
+   Para cambiar el estilo de toda la página, cambia estas variables:
+   ===================================================================== */
+:root {
+    --color-principal: #2b4c7e;        /* menú, botones principales */
+    --color-principal-oscuro: #1e3a63; /* botón al pasar el mouse */
+    --color-acento: #e8f0fb;           /* fondos suaves */
+    --color-exito: #198754;            /* documentos ya subidos */
+    --color-fondo: #f5f7fa;            /* fondo de la página */
+    --radio: 0.75rem;                  /* qué tan redondeadas son las esquinas */
+}
+
+body {
+    background-color: var(--color-fondo);
+}
+
+/* Oculta la app hasta comprobar que hay sesión (lo quita app.js) */
+body.oculto {
+    visibility: hidden;
+}
+
+/* ---------- Botones y pestañas con el color principal ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
+    --bs-btn-hover-bg: var(--color-principal-oscuro);
+    --bs-btn-hover-border-color: var(--color-principal-oscuro);
+    --bs-btn-active-bg: var(--color-principal-oscuro);
+    --bs-btn-disabled-bg: var(--color-principal);
+    --bs-btn-disabled-border-color: var(--color-principal);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
+    --bs-btn-hover-bg: var(--color-principal);
+    --bs-btn-hover-border-color: var(--color-principal);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--color-principal);
+    --bs-nav-link-color: var(--color-principal);
+}
+
+/* ---------- Página de login ---------- */
+.pagina-login {
+    background: linear-gradient(160deg, var(--color-acento), var(--color-fondo));
+}
+
+.tarjeta-login {
+    border: none;
+    border-radius: var(--radio);
+}
+
+.icono-login {
+    font-size: 3rem;
+    color: var(--color-principal);
+}
+
+/* ---------- Menú principal ---------- */
+.menu-principal {
+    background-color: var(--color-principal);
+}
+
+/* ---------- Avisos flotantes ---------- */
+.zona-mensajes {
+    position: fixed;
+    top: 4.5rem;
+    right: 1rem;
+    z-index: 1090;
+    width: min(380px, calc(100% - 2rem));
+}
+
+/* ---------- Barra lateral ---------- */
+@media (min-width: 992px) {
+    .barra-lateral {
+        position: sticky;
+        top: 56px;
+        height: calc(100vh - 56px);
+        overflow-y: auto;
+        background-color: #fff;
+        border-right: 1px solid var(--bs-border-color);
+    }
+}
+
+.lista-carpetas .list-group-item {
+    border: none;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.lista-carpetas .list-group-item.active {
+    background-color: var(--color-acento);
+    color: var(--color-principal);
+    font-weight: 600;
+}
+
+.contador {
+    background-color: var(--color-principal);
+}
+
+/* ---------- Documentos requeridos ---------- */
+.grid-requeridos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.5rem;
+}
+
+.requerido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.75rem 0.5rem;
+    background: #fff;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: var(--radio);
+    text-align: center;
+    font-size: 0.85rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.requerido:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.requerido > i {
+    font-size: 1.5rem;
+    color: var(--color-principal);
+}
+
+.requerido small {
+    color: var(--bs-secondary-color);
+}
+
+.requerido.subido {
+    border-style: solid;
+    border-color: var(--color-exito);
+}
+
+.requerido.subido small,
+.requerido.subido > i {
+    color: var(--color-exito);
+}
+
+/* ---------- Buscador ---------- */
+.buscador {
+    max-width: 320px;
+}
+
+@media (max-width: 767.98px) {
+    .buscador {
+        max-width: none;
+    }
+}
+
+/* ---------- Tarjetas de documentos ---------- */
+.tarjeta-documento {
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.icono-documento {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.6rem;
+    background-color: var(--color-acento);
+    color: var(--color-principal);
+    font-size: 1.4rem;
+}
+
+.etiqueta-tipo {
+    background-color: var(--color-acento);
+    color: var(--color-principal);
+    font-weight: 500;
+}
+
+/* ---------- Vista previa del documento ---------- */
+.vista-documento {
+    min-height: 60vh;
+    background-color: #e9ecef;
+}
+
+.vista-documento iframe {
+    width: 100%;
+    height: 75vh;
+    border: 0;
+    display: block;
+}
+
+.vista-documento img {
+    max-height: 75vh;
+}
